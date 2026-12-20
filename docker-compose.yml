@@ -18,6 +18,7 @@ services:
       - "8081:8080"
 
 # Копируем свой конфиг из хоста в папки контейнера в режиме :ro (только для чтения)
+# Каталоги из хоста монтируются/пробрасываются к директориям контейнера - это bind mount (еще есть named volumes для SQL)
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
       - ./html:/usr/share/nginx/html:ro
